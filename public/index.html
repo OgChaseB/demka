@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     <div class="box">
+        <div class="top">
+            <h1>Портал Учусь.РФ</h1>
+            <p>Вход в систему</p>
+        </div>
+        <div class="main">
+            <form id="form1">
+                <div class="row">
+                    <label>Логин</label>
+                    <input type="text" id="log" required>
+                </div>
+                <div class="row">
+                    <label>Пароль</label>
+                    <input type="password" id="pass" required>
+                </div>
+                <button type="submit" class="btn">Войти</button>
+            </form>
+            <div class="links">
+                <a href="register.html">Регистрация</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('form1').onsubmit = async function(e) {
+            e.preventDefault();
+            let login = document.getElementById('log').value;
+            let password = document.getElementById('pass').value;
+            let res = await fetch('/auth', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({login: login, pass: password})
+            });
+            let data = await res.json();
+            if (data.ok) {
+                if (data.admin) {
+                    window.location.href = 'admin.html';
+                } else {
+                    window.location.href = 'lk.html';
+                }
+            } else {
+                alert('Неверный логин или пароль');
+            }
+        };
+    </script>
+
+     <div class="box">
+        <div class="top">
+            <h1>Регистрация</h1>
+        </div>
+        <div class="main">
+            <form id="form2">
+                <div class="row">
+                    <label>Логин</label>
+                    <input type="text" id="log" required>
+                </div>
+                <div class="row">
+                    <label>Пароль</label>
+                    <input type="password" id="pass" required>
+                </div>
+                <div class="row">
+                    <label>ФИО</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div class="row">
+                    <label>Телефон</label>
+                    <input type="text" id="phone" required>
+                </div>
+                <div class="row">
+                    <label>Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <button type="submit" class="btn">Зарегистрироваться</button>
+            </form>
+            <div class="links">
+                <a href="index.html">Войти</a>
+            </div>
+        </div>
+    </div>
+    <script>
+        document.getElementById('form2').onsubmit = async function(e) {
+            e.preventDefault();
+            let login = document.getElementById('log').value;
+            let pass = document.getElementById('pass').value;
+            let name = document.getElementById('name').value;
+            let phone = document.getElementById('phone').value;
+            let email = document.getElementById('email').value;
+            
+            if (login.length < 6) {
+                alert('Логин минимум 6 символов');
+                return;
+            }
+            if (pass.length < 8) {
+                alert('Пароль минимум 8 символов');
+                return;
+            }
+            
+            let res = await fetch('/reg', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({login: login, pass: pass, name: name, phone: phone, email: email})
+            });
+            let data = await res.json();
+            if (data.ok) {
+                alert('Регистрация прошла');
+                window.location.href = 'index.html';
+            } else {
+                alert('Логин уже есть');
+            }
+        };
+    </script>
+
+     <div class="box">
+        <div class="top">
+            <h1>Личный кабинет</h1>
+        </div>
+        <div class="main">
+            <div class="slider-box">
+                <div class="slide"><img src="1.jpg" style="width:100%"></div>
+                <div class="slide"><img src="2.jpg" style="width:100%"></div>
+                <div class="slide"><img src="3.jpg" style="width:100%"></div>
+                <div class="slide"><img src="4.jpg" style="width:100%"></div>
+            </div>
+            
+            <a href="new.html" class="btn">Новая заявка</a>
+            
+            <h3>Мои заявки</h3>
+            <div id="list"></div>
+            
+            <button onclick="exit()" class="btn exit">Выйти</button>
+        </div>
+    </div>
+
+    <script>
+        let num = 0;
+        let slides = document.querySelectorAll('.slide');
+        
+        function show() {
+            for (let i = 0; i < slides.length; i++) {
+                slides[i].style.display = 'none';
+            }
+            slides[num].style.display = 'block';
+            num++;
+            if (num >= slides.length) num = 0;
+        }
+        
+        show();
+        setInterval(show, 3000);
+        </script>
+
+        <div class="box">
+        <div class="top">
+            <h1>Новая заявка</h1>
+        </div>
+        <div class="main">
+            <form id="form3">
+                <div class="row">
+                    <label>Курс</label>
+                    <select id="course" required>
+                        <option value="">Выберите</option>
+                        <option value="Основы алгоритмизации и программирования">Алгоритмизация</option>
+                        <option value="Основы веб-дизайна">Веб-дизайн</option>
+                        <option value="Основы проектирования баз данных">Базы данных</option>
+                    </select>
+                </div>
+                <div class="row">
+                    <label>Дата начала</label>
+                    <input type="text" id="date" placeholder="ДД.ММ.ГГГГ" required>
+                </div>
+                <div class="row">
+                    <label>Способ оплаты</label>
+                    <select id="payment" required>
+                        <option value="">Выберите</option>
+                        <option value="Наличными">Наличные</option>
+                        <option value="Перевод по номеру телефона">Перевод</option>
+                    </select>
+                </div>
+                <button type="submit" class="btn">Отправить</button>
+            </form>
+            <div class="links">
+                <a href="lk.html">Назад</a>
+            </div>
+        </div>
+    </div>
+
+        <div class="box big">
+        <div class="top">
+            <h1>Админ панель</h1>
+        </div>
+        <div class="main">
+            <button onclick="exit()" class="btn small">Выйти</button>
+            
+            <div class="filter">
+                <input type="text" id="search" placeholder="Поиск" onkeyup="filter()">
+                <select id="filterStatus" onchange="filter()">
+                    <option value="">Все</option>
+                    <option value="Новая">Новая</option>
+                    <option value="Идет обучение">Идет обучение</option>
+                    <option value="Обучение завершено">Завершено</option>
+                </select>
+            </div>
+            
+            <div id="table"></div>
+            <div id="pages" class="pages"></div>
+        </div>
+    </div>
+</body>
+</html>

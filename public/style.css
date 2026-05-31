@@ -1,0 +1,188 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f2f5;
+    padding: 20px;
+}
+
+.box {
+    max-width: 500px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.big {
+    max-width: 100%;
+}
+
+.top {
+    background: #007bff;
+    color: white;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px 10px 0 0;
+}
+
+.main {
+    padding: 20px;
+}
+
+.row {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+}
+
+.btn {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    text-align: center;
+    text-decoration: none;
+    margin-bottom: 20px;
+}
+
+.btn:hover {
+    background: #0056b3;
+}
+
+.exit {
+    background: #dc3545;
+    margin-top: 20px;
+}
+
+.small {
+    width: auto;
+    display: inline-block;
+    margin-bottom: 15px;
+}
+
+.slider-box {
+    position: relative;
+    margin-bottom: 20px;
+    overflow: hidden;
+}
+
+.slider-line {
+    display: flex;
+    transition: transform 0.3s ease;
+}
+
+.slide {
+    min-width: 100%;
+    background: #007bff;
+    color: white;
+    text-align: center;
+    padding: 80px;
+    font-size: 20px;
+}
+
+.btn-left, .btn-right {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: rgba(0,0,0,0.5);
+    color: white;
+    border: none;
+    padding: 10px;
+    cursor: pointer;
+}
+
+.btn-left { left: 10px; }
+.btn-right { right: 10px; }
+
+.card {
+    background: #f8f9fa;
+    border-radius: 5px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 3px solid #007bff;
+}
+
+.card p {
+    margin: 5px 0;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.badge1 { background: #ffc107; }
+.badge2 { background: #17a2b8; color: white; }
+.badge3 { background: #28a745; color: white; }
+
+.links {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.links a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.filter {
+    margin-bottom: 15px;
+}
+
+.filter input, .filter select {
+    width: 48%;
+}
+
+.pages {
+    text-align: center;
+    margin-top: 15px;
+}
+
+.pages button {
+    padding: 5px 10px;
+    margin: 0 2px;
+    cursor: pointer;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 10px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: #f8f9fa;
+}
+
+textarea {
+    width: 100%;
+    margin-top: 10px;
+}
